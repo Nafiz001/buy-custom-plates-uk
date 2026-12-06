@@ -1,10 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { ArrowRight, Minus, Plus, Rotate3d } from "lucide-react";
+import { ArrowLeft, ArrowRight, Minus, Plus, Rotate3d } from "lucide-react";
 import { FINISHES } from "@/lib/site";
 import Plate, { type FinishId, type PlateColour } from "./Plate";
+
+const PlateBuilder = dynamic(() => import("./plate-builder/PlateBuilder"), {
+  ssr: false,
+  loading: () => <p className="bld-loading" role="status">Loading the plate builder...</p>,
+});
 
 const DEFAULT_REG = "AB12 CDE";
 const VEHICLES: { name: string; d: string }[] = [
@@ -28,12 +34,51 @@ export default function Hero() {
   const [finish, setFinish] = useState<FinishId>("3d-gel");
   const [colour, setColour] = useState<PlateColour>("white");
   const [zoom, setZoom] = useState(1);
+  const [building, setBuilding] = useState(false);
+  const [side, setSide] = useState<string | undefined>();
+
+  /* Every "#plate-builder" link on the page opens the builder here, in place of the showroom car */
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.('a[href="#plate-builder"]') as HTMLAnchorElement | null;
+      if (!a) return;
+      e.preventDefault();
+      setSide(a.dataset.side);
+      setBuilding(true);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  useEffect(() => {
+    if (building) document.getElementById("hero-top")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [building]);
 
   const reg = input.trim() || DEFAULT_REG;
   const macro = reg.replace(/\s/g, "").slice(0, 2) || "AB";
 
+  if (building) {
+    return (
+      <section className="hero hero-building" id="hero-top" aria-labelledby="hero-title">
+        <Image className="hero-bg" src="/hero-showroom.webp" alt="" fill sizes="100vw" />
+        <div className="hero-veil" aria-hidden="true" />
+        <div className="container bld-wrap">
+          <div className="bld-head">
+            <button type="button" className="bld-back" onClick={() => setBuilding(false)}>
+              <ArrowLeft size={18} aria-hidden="true" /> Back
+            </button>
+            <h1 id="hero-title" className="bld-title">
+              Design Your <em>Number Plates</em>
+            </h1>
+          </div>
+          <PlateBuilder initialReg={input.trim()} initialSide={side} />
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero" id="hero-top" aria-labelledby="hero-title">
       <Image className="hero-bg" src="/hero-showroom.webp" alt="" fill priority sizes="100vw" />
       <div className="hero-veil" aria-hidden="true" />
 
@@ -55,7 +100,8 @@ export default function Hero() {
             className="hero-form"
             onSubmit={(e) => {
               e.preventDefault();
-              document.getElementById("plate-builder")?.scrollIntoView({ behavior: "smooth" });
+              setSide(undefined);
+              setBuilding(true);
             }}
           >
             <label htmlFor="reg" className="hero-label">

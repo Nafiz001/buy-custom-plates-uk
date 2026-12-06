@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // ported three.js scene + libs from the RP builder (unchanged upstream code)
+    "components/plate-builder/scene/**",
+    "components/plate-builder/lib/**",
+    "components/plate-builder/hooks/**",
   ]),
 ]);
 
