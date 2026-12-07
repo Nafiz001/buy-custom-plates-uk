@@ -12,11 +12,33 @@ const SIDES: { id: Side; label: string; short: string }[] = [
   { id: "pair", label: "Pair", short: "Both sides, one finish" },
 ];
 
+/* one scene per choice: same room each time; single cars sit in the middle of the platform */
+const VIEWS: { id: Side; src: string; alt: string; plates: { src: string; cls: string; style?: { left: string; top: string; width: string } }[] }[] = [
+  {
+    id: "front",
+    src: "/sides-only-front.webp",
+    alt: "A front number plate on a car in a glass showroom",
+    plates: [{ src: "/plate-white.webp", cls: "sides-front", style: { left: "58.64%", top: "57.31%", width: "11.8%" } }],
+  },
+  {
+    id: "rear",
+    src: "/sides-only-rear.webp",
+    alt: "A rear number plate on a car in a glass showroom",
+    plates: [{ src: "/plate-yellow.webp", cls: "sides-rear", style: { left: "62.05%", top: "53.61%", width: "13.57%" } }],
+  },
+  {
+    id: "pair",
+    src: "/sides-scene.webp",
+    alt: "A front and a rear number plate on two cars in a glass showroom",
+    plates: [
+      { src: "/plate-white.webp", cls: "sides-front" },
+      { src: "/plate-yellow.webp", cls: "sides-rear" },
+    ],
+  },
+];
+
 export default function SidesSection() {
   const [side, setSide] = useState<Side>("pair");
-  const front = side === "front" || side === "pair";
-  const rear = side === "rear" || side === "pair";
-
   return (
     <section className="scene sides" id="front-rear-pair" aria-labelledby="sides-title">
       <div className="scene-in">
@@ -36,9 +58,14 @@ export default function SidesSection() {
         </div>
 
         <div className="scene-art sides-art">
-          <Image src="/sides-scene.webp" alt="A front and a rear number plate on a car in a glass showroom" fill sizes="(min-width: 1200px) 80vw, 100vw" priority={false} />
-          <Image className={`sides-plate sides-front ${front ? "is-on" : ""}`} src="/plate-white.webp" alt="" width={600} height={148} sizes="12vw" />
-          <Image className={`sides-plate sides-rear ${rear ? "is-on" : ""}`} src="/plate-yellow.webp" alt="" width={600} height={148} sizes="14vw" />
+          {VIEWS.map((v) => (
+            <div key={v.id} className={`sides-view ${side === v.id ? "sides-view-on" : ""}`} aria-hidden={side !== v.id}>
+              <Image src={v.src} alt={v.alt} fill sizes="(min-width: 1200px) 80vw, 100vw" />
+              {v.plates.map((p) => (
+                <Image key={p.cls} className={`sides-plate is-on ${p.cls}`} style={p.style} src={p.src} alt="" width={600} height={148} sizes="14vw" />
+              ))}
+            </div>
+          ))}
         </div>
 
         <div className="side-tabs glass" role="radiogroup" aria-label="Choose the side to design">

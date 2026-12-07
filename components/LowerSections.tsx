@@ -223,6 +223,21 @@ export function ReviewsRelated() {
             </li>
           ))}
         </ul>
+        <ul className="related related-2">
+          {(
+            [
+              ["Documents", "/required-documents"],
+              ["Delivery", "/delivery"],
+              ["Warranty", "/warranty"],
+              ["Returns", "/returns"],
+              ["Contact", "/contact"],
+            ] as [string, string][]
+          ).map(([t, h]) => (
+            <li key={h}>
+              <Link className="glass" href={h}>{t}</Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

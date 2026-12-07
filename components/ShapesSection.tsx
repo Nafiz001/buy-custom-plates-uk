@@ -1,14 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowDownToLine, Bike, Hexagon, MoveHorizontal, RectangleHorizontal } from "lucide-react";
 
 /* Copy, links and measurements are from home.md ("Find the right shape for your vehicle") */
 const SHAPES = [
-  { img: "shape-standard", w: 1100, h: 208, title: "A standard car recess", text: "A 520 x 111 mm rectangle is our usual starting point.", tag: "520 x 111 mm", href: "/prices-and-ordering", on: true },
-  { img: "shape-short", w: 1100, h: 347, title: "A shorter registration", text: "A shorter backing can take away empty space.", tag: "Variable length", href: "/short-number-plate" },
-  { img: "shape-hex", w: 1100, h: 234, title: "Angled ends", text: "Our hex number plates change the outline of a single-line plate.", tag: "Hex plates", href: "/hex-number-plate" },
-  { img: "shape-oversized", w: 1100, h: 242, title: "A deep recess on a tailgate", text: "Our oversized rear plates measure 533 x 152 mm.", tag: "533 x 152 mm", href: "/oversized-number-plate" },
-  { img: "shape-japanese", w: 800, h: 359, title: "An imported car", text: "The Japanese import format is a compact two-line option.", tag: "Japanese format", href: "/japanese-import-number-plate" },
-  { img: "shape-moto", w: 800, h: 415, title: "A bike", text: "The motorcycle plate is a yellow two-line rear.", tag: "Motorcycle plate", href: "/motorcycle-number-plate" },
+  { img: "bcp-4df-standard", w: 1100, h: 235, title: "A standard car recess", text: "A 520 x 111 mm rectangle is our usual starting point.", tag: "520 x 111 mm", href: "/prices-and-ordering", on: true },
+  { img: "bcp-4df-short", w: 1100, h: 351, title: "A shorter registration", text: "A shorter backing can take away empty space.", tag: "Variable length", href: "/short-number-plate" },
+  { img: "bcp-4df-hex", w: 1100, h: 235, title: "Angled ends", text: "Our hex number plates change the outline of a single-line plate.", tag: "Hex plates", href: "/hex-number-plate" },
+  { img: "bcp-4df-oversized", w: 1100, h: 314, title: "A deep recess on a tailgate", text: "Our oversized rear plates measure 533 x 152 mm.", tag: "533 x 152 mm", href: "/oversized-number-plate" },
+  { img: "bcp-4df-japanese", w: 800, h: 400, title: "An imported car", text: "The Japanese import format is a compact two-line option.", tag: "Japanese format", href: "/japanese-import-number-plate" },
+  { img: "bcp-4df-moto", w: 800, h: 625, title: "A bike", text: "The motorcycle plate is a yellow two-line rear.", tag: "Motorcycle plate", href: "/motorcycle-number-plate" },
 ];
 
 export default function ShapesSection() {
@@ -24,7 +25,7 @@ export default function ShapesSection() {
             <b>520 mm (width)</b>
             <i />
           </span>
-          <Image src="/shape-standard.webp" alt="Standard 520 x 111 mm number plate in a bumper recess" width={1100} height={208} sizes="30vw" />
+          <Image src="/bumper-ab12-4df.webp" alt="Standard 520 x 111 mm number plate in a bumper recess" width={1366} height={422} sizes="30vw" />
           <span className="dim dim-h">
             <i />
             <b>
@@ -59,11 +60,67 @@ export default function ShapesSection() {
         </ul>
 
         <div className="podium-plates" aria-hidden="true">
-          {["shape-standard", "shape-hex", "shape-oversized", "shape-japanese", "shape-moto"].map((n, i) => (
+          {["bcp-4df-standard", "bcp-4df-hex", "bcp-4df-oversized", "bcp-4df-japanese", "bcp-4df-moto"].map((n, i) => (
             <Image key={n} className={`pp pp-${i}`} src={`/${n}.webp`} alt="" width={800} height={300} sizes="14vw" />
           ))}
         </div>
         </div>
+      </div>
+
+      <div className="container shapes-detail">
+        <ul>
+          <li>
+            <span className="sd-icon" aria-hidden="true">
+              <RectangleHorizontal size={30} strokeWidth={1.7} />
+            </span>
+            <h3>A standard car recess</h3>
+            <p>
+              A 520 &times; 111 mm rectangle is our usual starting point. Measure the available flat area if the
+            bumper has a lip or the plate sits inside a holder.
+            </p>
+          </li>
+          <li>
+            <span className="sd-icon" aria-hidden="true">
+              <MoveHorizontal size={30} strokeWidth={1.7} />
+            </span>
+            <h3>A shorter registration</h3>
+            <p>
+              A shorter backing can take away empty space at the ends. Enter the complete registration, including
+            its correct grouping, before choosing a length. The letters keep their proper size.
+            </p>
+          </li>
+          <li>
+            <span className="sd-icon" aria-hidden="true">
+              <Hexagon size={30} strokeWidth={1.7} />
+            </span>
+            <h3>Angled ends</h3>
+            <p>
+              Our <Link href="/hex-number-plate">hex number plates</Link> change the outline of a single-line plate. Compare
+            the two cuts and check where the corners sit against the bumper.
+            </p>
+          </li>
+          <li>
+            <span className="sd-icon" aria-hidden="true">
+              <ArrowDownToLine size={30} strokeWidth={1.7} />
+            </span>
+            <h3>A deep recess on the tailgate</h3>
+            <p>
+              Our <Link href="/oversized-number-plate">oversized rear plates</Link> measure 533 &times; 152
+            mm. You can order just the larger rear, or match it with a standard front.
+            </p>
+          </li>
+          <li>
+            <span className="sd-icon" aria-hidden="true">
+              <Bike size={30} strokeWidth={1.7} />
+            </span>
+            <h3>An imported car or a bike</h3>
+            <p>
+              The <Link href="/japanese-import-number-plate">Japanese import format</Link> is a compact two-line
+            option for a suitable vehicle. The <Link href="/motorcycle-number-plate">motorcycle plate</Link> is a yellow two-line rear. Each has its own
+            dimensions and prices.
+            </p>
+          </li>
+        </ul>
       </div>
     </section>
   );

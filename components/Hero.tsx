@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Minus, Plus, Rotate3d } from "lucide-react";
@@ -12,6 +12,12 @@ const PlateBuilder = dynamic(() => import("./plate-builder/PlateBuilder"), {
   loading: () => <p className="bld-loading" role="status">Loading the plate builder...</p>,
 });
 
+const HeroPlateRender = dynamic(() => import("./HeroPlateRender"), { ssr: false });
+
+/* a real plate is 520 x 111 mm; drawn slightly wider than the car's blank panel so it covers it */
+const PLATE_COVER = 1.14;
+const PLATE_RATIO = 111 / 520;
+
 const DEFAULT_REG = "AB12 CDE";
 const VEHICLES: { name: string; d: string }[] = [
   { name: "Sedan", d: "M3 15v-2c0-1 .8-1.8 2-2l7-1.5 5-4.5h13l6 4.5 5.5 1.2c1.2.3 2 1 2 2.3V15" },
@@ -19,6 +25,18 @@ const VEHICLES: { name: string; d: string }[] = [
   { name: "SUV", d: "M3 15v-3c0-1 .8-1.8 2-2l5-1 3.5-5h20l3 5 4.5 1c1.2.3 2 1 2 2v3" },
   { name: "Sports", d: "M3 15v-1.5c0-1 .8-1.6 2-1.8l9-2 6-3h9l8 4 5 .8c1.2.2 2 .9 2 2V15" },
 ];
+/* All car images share one canvas, so they sit on the same ground line.
+   plate = the front plate box as % of that canvas. */
+const CAR_W = 2538;
+const CAR_H = 1298;
+const CARS: Record<string, { src: string; alt: string; plate: { left: number; top: number; width: number; height: number } }> = {
+  Sedan: { src: "/hero-sedan.webp", alt: "Silver sedan wearing a custom number plate", plate: { left: 12.16, top: 59.44, width: 17.5, height: 8.97 } },
+  Hatchback: { src: "/hero-hatchback.webp", alt: "Silver hatchback wearing a custom number plate", plate: { left: 9.89, top: 58.04, width: 16.52, height: 8.88 } },
+  SUV: { src: "/hero-suv.webp", alt: "Silver SUV wearing a custom number plate", plate: { left: 15.32, top: 58.48, width: 16.79, height: 8.97 } },
+  Sports: { src: "/hero-sports.webp", alt: "Silver sports coupe wearing a custom number plate", plate: { left: 10.73, top: 57.78, width: 17.24, height: 9.06 } },
+};
+const LOOK_REST = { x: 0.2, y: 0.5 }; /* the first two characters */
+const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const COLOURS: { id: PlateColour; label: string }[] = [
   { id: "white", label: "White (front)" },
   { id: "yellow", label: "Yellow (rear)" },
@@ -34,6 +52,10 @@ export default function Hero() {
   const [finish, setFinish] = useState<FinishId>("3d-gel");
   const [colour, setColour] = useState<PlateColour>("white");
   const [zoom, setZoom] = useState(1);
+  const [vehicle, setVehicle] = useState("Sedan");
+  const [look, setLook] = useState(LOOK_REST); /* point on the plate shown in the close-up, 0..1 */
+  const [photo, setPhoto] = useState<{ id: string; url: string } | null>(null); /* rendered 3D plate */
+  const [use3d, setUse3d] = useState(false);
   const [building, setBuilding] = useState(false);
   const [side, setSide] = useState<string | undefined>();
 
@@ -50,12 +72,43 @@ export default function Hero() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
+  /* load the 3D engine only once the page is idle, and only where WebGL works */
+  useEffect(() => {
+    const start = () => {
+      if (document.createElement("canvas").getContext("webgl2")) setUse3d(true);
+    };
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(start, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(start, 1200);
+    return () => clearTimeout(id);
+  }, []);
+
+  const onImage = useCallback((id: string, url: string) => setPhoto({ id, url }), []);
+
   useEffect(() => {
     if (building) document.getElementById("hero-top")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [building]);
 
   const reg = input.trim() || DEFAULT_REG;
-  const macro = reg.replace(/\s/g, "").slice(0, 2) || "AB";
+
+  const car = CARS[vehicle];
+  const viewH = (100 * CAR_H) / CAR_W; /* connector line viewBox matches the stage */
+  const linkX = car.plate.left + car.plate.width * look.x;
+  const linkY = (car.plate.top * viewH) / 100; /* top edge, so it never crosses the characters */
+
+  /* close-up: a larger copy of the same plate, placed so the pointed-at spot is in the middle of the circle */
+  const power = 5.8 * zoom;
+  const plateId = `${reg}|${finish}|${colour}`;
+  const url = photo?.id === plateId ? photo.url : null; /* until it is ready the simple plate shows */
+  const bigW = car.plate.width * power * (url ? PLATE_COVER : 1); /* cqw, same unit as the stage */
+  const bigH = url ? bigW * PLATE_RATIO : (car.plate.height * viewH * power) / 100;
+
+  const track = (e: React.PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setLook({ x: clamp((e.clientX - r.left) / r.width, 0.14, 0.86), y: clamp((e.clientY - r.top) / r.height, 0.3, 0.7) });
+  };
 
   if (building) {
     return (
@@ -85,7 +138,7 @@ export default function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <h1 id="hero-title" className="hero-title">
-            Buy Custom
+            Buy Custom{" "}
             <br />
             Number Plates
             <em> For Your Registration</em>
@@ -125,14 +178,35 @@ export default function Hero() {
           </form>
         </div>
 
-        <div className="hero-stage" aria-hidden="false">
+        <div className="hero-stage">
           <div className="car-rig">
-            <Image className="hero-car" src="/car-sedan.webp" alt="Silver saloon car wearing a custom number plate" width={2168} height={1042} priority sizes="(min-width: 1024px) 62vw, 100vw" />
-                      <Plate reg={reg} colour={colour} finish={finish} className="car-plate" />
+            <Image key={vehicle} className="hero-car" src={car.src} alt={car.alt} width={CAR_W} height={CAR_H} priority={vehicle === "Sedan"} sizes="(min-width: 1024px) 62vw, 100vw" />
+            {url ? (
+              <span className="car-photo" style={{ left: `${car.plate.left + car.plate.width / 2}%`, top: `${car.plate.top + car.plate.height / 2}%`, width: `${car.plate.width * PLATE_COVER}%` }}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- generated in the browser */}
+                <img src={url} alt={`Number plate ${reg}`} />
+              </span>
+            ) : (
+              <Plate
+                reg={reg}
+                colour={colour}
+                finish={finish}
+                className="car-plate"
+                style={{ left: `${car.plate.left}%`, top: `${car.plate.top}%`, width: `${car.plate.width}%`, height: `${car.plate.height}%` }}
+              />
+            )}
+            <span
+              className="plate-hover"
+              aria-hidden="true"
+              style={{ left: `${car.plate.left}%`, top: `${car.plate.top}%`, width: `${car.plate.width}%`, height: `${car.plate.height}%` }}
+              onPointerMove={track}
+              onPointerDown={track}
+              onPointerLeave={(e) => e.pointerType === "mouse" && setLook(LOOK_REST)}
+            />
           </div>
 
-          <svg className="hero-link" viewBox="0 0 100 48.06" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0.7 23 L 18.7 32.3" />
+          <svg className="hero-link" viewBox={`0 0 100 ${viewH.toFixed(2)}`} preserveAspectRatio="none" aria-hidden="true">
+            <path d={`M0.7 23 L ${linkX.toFixed(2)} ${linkY.toFixed(2)}`} />
           </svg>
 
           <div className="look-closer">
@@ -142,15 +216,24 @@ export default function Hero() {
             </svg>
           </div>
 
-          <div className={`macro finish-${finish} plate-${colour}`} style={{ ["--zoom" as string]: zoom }} role="img" aria-label={`Close-up of ${macro} in ${FINISHES.find((f) => f.id === finish)?.label}`}>
-            <span className="macro-chars">{macro}</span>
+          <div className={`macro plate-${colour}`} role="img" aria-label={`Close-up of ${reg} in ${FINISHES.find((f) => f.id === finish)?.label}`}>
+            <span className="macro-view" aria-hidden="true" style={{ left: `calc(50% - ${(bigW * look.x).toFixed(2)}cqw)`, top: `calc(50% - ${(bigH * look.y).toFixed(2)}cqw)` }}>
+              {url ? (
+                // eslint-disable-next-line @next/next/no-img-element -- generated in the browser
+                <img src={url} alt="" style={{ width: `${bigW.toFixed(2)}cqw`, height: `${bigH.toFixed(2)}cqw`, maxWidth: "none" }} />
+              ) : (
+                <Plate reg={reg} colour={colour} finish={finish} className="macro-plate" style={{ width: `${bigW.toFixed(2)}cqw`, height: `${bigH.toFixed(2)}cqw`, fontSize: `${(4.5 * power).toFixed(2)}cqw` }} />
+              )}
+            </span>
           </div>
         </div>
+
+        {use3d && <HeroPlateRender id={plateId} reg={reg} finish={finish} colour={colour} onImage={onImage} />}
 
         <div className="configurator glass" role="group" aria-label="Plate preview options">
           <div className="cfg-vehicles" role="group" aria-label="Vehicle type">
             {VEHICLES.map((v) => (
-              <button key={v.name} type="button" className={`veh ${v.name === "Sedan" ? "veh-on" : ""}`} aria-pressed={v.name === "Sedan"} disabled={v.name !== "Sedan"} title={v.name === "Sedan" ? undefined : "Coming soon"}>
+              <button key={v.name} type="button" className={`veh ${v.name === vehicle ? "veh-on" : ""}`} aria-pressed={v.name === vehicle} onClick={() => setVehicle(v.name)}>
                 <svg viewBox="0 0 48 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={v.d} />
                   <path d="M15 15h19" />

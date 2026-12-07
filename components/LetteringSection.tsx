@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Eye, ShieldCheck } from "lucide-react";
 import { FINISHES, gbp } from "@/lib/site";
 import type { FinishId, PlateColour } from "./Plate";
 
@@ -29,6 +29,11 @@ export default function LetteringSection({ reg = "AB12 CDE" }: { reg?: string })
             <svg viewBox="0 0 200 14" preserveAspectRatio="none">
               <path d="M2 10C50 2 120 2 198 6" />
             </svg>
+          </p>
+          <p className="lt-intro">
+            The easiest finish to recognise is printed lettering. Run your eye across the plate and the black letters sit level with the background. With
+            raised lettering, look at the edge of a character such as a B or an 8. 3D gel has a rounded face. On 4D acrylic you can see a flat face above a
+            straight side. Both start at {gbp(17.45)} for one standard rectangular plate.
           </p>
         </header>
 
@@ -60,6 +65,47 @@ export default function LetteringSection({ reg = "AB12 CDE" }: { reg?: string })
             );
           })}
         </ul>
+
+        <div className="lt-more">
+          <div className="lt-board glass">
+          <table className="lt-table">
+            <caption className="sr-only">Standard rectangular plate prices by finish</caption>
+            <thead>
+              <tr>
+                <th scope="col">Standard rectangular finish</th>
+                <th scope="col">One plate</th>
+                <th scope="col">Front + rear</th>
+              </tr>
+            </thead>
+            <tbody>
+              {FINISHES.map((f) => (
+                <tr key={f.id}>
+                  <th scope="row">
+                    <Link href={f.href}>{f.id === "3d-gel" ? "3D gel" : f.id === "4d-acrylic" ? "4D acrylic" : f.label}</Link>
+                  </th>
+                  <td>{gbp(f.single)}</td>
+                  <td>{gbp(f.pair)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          </div>
+
+          <div className="lt-notes">
+          <p className="lt-callout lt-callout-ghost">
+            <ShieldCheck size={34} strokeWidth={1.6} aria-hidden="true" />
+            <span>Our road-legal Ghost plates carry the BS AU 145e mark and have decorative carved lettering.</span>
+          </p>
+          <p className="lt-callout">
+            <Eye size={34} strokeWidth={1.6} aria-hidden="true" />
+            <span>
+            If you have a particular look in mind, start with the closest finish above. If you&rsquo;re replacing just one damaged plate, look at the
+            surviving plate from the side. A straight-on photograph is good for checking the registration, but it can be surprisingly difficult to tell a
+            printed character from a raised one in that view.
+            </span>
+          </p>
+          </div>
+        </div>
       </div>
     </section>
   );
