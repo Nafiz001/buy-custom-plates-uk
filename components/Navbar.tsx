@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { SITE } from "@/lib/site";
 
 /* Links point at the approved URLs from home.md */
 const LINKS = [
-  { label: "Plate Finishes", href: "/number-plates" },
   { label: "Shapes & Sizes", href: "/prices-and-ordering" },
   { label: "Documents", href: "/required-documents" },
   { label: "Delivery", href: "/delivery" },
@@ -15,9 +14,64 @@ const LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
+/* "Number Plates" dropdown: the product pages */
+const PRODUCTS = [
+  {
+    title: "By finish",
+    items: [
+      ["Printed", "/standard-number-plate"],
+      ["3D Gel", "/3d-number-plate"],
+      ["4D Acrylic", "/4d-number-plate"],
+      ["5D / 4D Gel", "/5d-number-plate"],
+      ["Bevel", "/bevel-number-plate"],
+      ["Ghost", "/ghost-number-plate"],
+    ],
+  },
+  {
+    title: "By shape",
+    items: [
+      ["Short", "/short-number-plate"],
+      ["Hex", "/hex-number-plate"],
+      ["Short Hex", "/short-hex-number-plate"],
+      ["Oversized Rear", "/oversized-number-plate"],
+      ["Oversized Hex Rear", "/oversized-hex-number-plate"],
+      ["Japanese Import", "/japanese-import-number-plate"],
+      ["Motorcycle", "/motorcycle-number-plate"],
+    ],
+  },
+];
+
+function ProductLinks({ onPick }: { onPick: () => void }) {
+  return (
+    <>
+      <div className="dd-cols">
+        {PRODUCTS.map((group) => (
+          <div key={group.title}>
+            <p className="dd-title">{group.title}</p>
+            <ul>
+              {group.items.map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href} onClick={onPick}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <Link href="/number-plates" className="dd-all" onClick={onPick}>
+        All number plates and prices <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" />
+      </Link>
+    </>
+  );
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [menu, setMenu] = useState(false); /* desktop products dropdown */
+  const [group, setGroup] = useState(false); /* the same list inside the phone menu */
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -52,6 +106,20 @@ export default function Navbar() {
         </Link>
 
         <nav className="nav-links" aria-label="Main">
+          <div
+            className="dd"
+            onPointerEnter={(e) => e.pointerType === "mouse" && setMenu(true)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && setMenu(false)}
+            onKeyDown={(e) => e.key === "Escape" && setMenu(false)}
+            onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenu(false)}
+          >
+            <button type="button" className="nav-link dd-button" aria-expanded={menu} aria-controls="products-menu" onClick={(e) => setMenu((v) => (e.detail && window.matchMedia("(hover: hover)").matches ? true : !v))}>
+              Number Plates <ChevronDown size={16} strokeWidth={2.4} aria-hidden="true" />
+            </button>
+            <div id="products-menu" className="dd-panel" hidden={!menu}>
+              <ProductLinks onPick={() => setMenu(false)} />
+            </div>
+          </div>
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="nav-link">
               {l.label}
@@ -83,6 +151,14 @@ export default function Navbar() {
 
       <div id="mobile-menu" className={`drawer ${open ? "drawer-open" : ""}`} hidden={!open}>
         <nav className="drawer-links" aria-label="Mobile">
+          <button type="button" className="drawer-group" aria-expanded={group} onClick={() => setGroup((v) => !v)}>
+            Number Plates <ChevronDown size={20} strokeWidth={2.4} aria-hidden="true" />
+          </button>
+          {group && (
+            <div className="drawer-sub">
+              <ProductLinks onPick={() => setOpen(false)} />
+            </div>
+          )}
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
               {l.label}

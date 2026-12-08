@@ -1205,3 +1205,24 @@ main :is(.hero-text, .lt-sub, .lt-intro, .lt-callout, .shapes-sub, .shapes-detai
   .priv-phone > img:first-child { -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 86%, transparent); mask-image: linear-gradient(180deg, transparent, #000 8%, #000 86%, transparent); }
   .scene.priv .priv-copy { padding-top: 4px; }
 }
+
+/* ---- Number Plates dropdown ---- */
+.dd { position: relative; }
+.dd-button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; font-family: inherit; cursor: pointer; }
+.dd-button svg { transition: transform 0.2s ease; }
+.dd-button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.dd-panel { position: absolute; top: 100%; left: -12px; z-index: 60; width: 400px; padding: 18px; border-radius: 18px; background: #fffdfa; border: 1px solid var(--chrome); box-shadow: 0 18px 44px rgba(8, 54, 56, 0.2); }
+.dd-panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 18px; } /* no gap to cross with the mouse */
+.dd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dd-cols ul { margin: 0; padding: 0; list-style: none; }
+.dd-title { margin: 0 0 4px; padding: 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal-muted); }
+.dd-panel li a { display: block; padding: 8px 10px; border-radius: 10px; color: var(--petroleum); font-size: 15px; font-weight: 600; text-decoration: none; }
+.dd-panel li a:hover { background: #e8f3f2; color: var(--teal); }
+.dd-all { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 12px 10px 0; border-top: 1px solid var(--titanium); color: var(--teal); font-size: 15px; font-weight: 700; text-decoration: none; }
+.dd a:focus-visible, .drawer-sub a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.drawer-group { display: flex; align-items: center; justify-content: space-between; padding: 16px 4px; border: 0; border-bottom: 1px solid var(--chrome); background: none; color: var(--petroleum); font-family: var(--font-heading), sans-serif; font-size: 22px; font-weight: 800; cursor: pointer; }
+.drawer-group[aria-expanded="true"] svg { transform: rotate(180deg); }
+.drawer-sub { padding: 12px 0; border-bottom: 1px solid var(--chrome); }
+.drawer-sub .dd-title { padding-inline: 4px; }
+.drawer-links .drawer-sub li a { display: block; padding: 10px 4px; border: 0; font-family: inherit; font-size: 16px; font-weight: 600; }
+.drawer-links .drawer-sub .dd-all { padding: 12px 4px 4px; border: 0; border-top: 1px solid var(--titanium); font-family: inherit; font-size: 16px; }
