@@ -290,7 +290,7 @@ section { padding-block: clamp(32px, 4vw, 64px); }
 @media (max-width: 520px) { .lt-div { display: none; } }
 
 /* section 2 with the generated background and real plate images */
-.lettering { background: #ece6de url("/lettering-bg.webp") center bottom / cover no-repeat; padding-block: clamp(40px, 5vw, 72px) clamp(110px, 10vw, 170px); }
+.lettering { background: #ece6de url("/lettering-bg-nofloor.webp") center bottom / cover no-repeat; padding-block: clamp(40px, 5vw, 72px); }
 .lt-plate { aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; background: none; filter: drop-shadow(0 1.6cqw 1.4cqw rgba(0, 0, 0, 0.28)); margin-bottom: -1.2cqw; }
 .lt-plate img { display: block; width: 100%; height: auto; }
 
@@ -831,7 +831,7 @@ section { padding-block: clamp(32px, 4vw, 64px); }
   .priv .scene-art { margin-top: -8%; }
 }
 @media (max-width: 767px) {
-  .lettering { padding-bottom: 72px; }
+  .lettering { padding-bottom: 40px; }
   .related-2 { grid-template-columns: repeat(2, 1fr); }
   .related-2 li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
