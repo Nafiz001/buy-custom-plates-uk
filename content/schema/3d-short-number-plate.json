@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://buycustomplates.uk/3d-short-number-plate#webpage",
+      "url": "https://buycustomplates.uk/3d-short-number-plate",
+      "name": "Custom 3D short number plates from \u00a322.45",
+      "isPartOf": {
+        "@id": "https://buycustomplates.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://buycustomplates.uk/3d-short-number-plate#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://buycustomplates.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://buycustomplates.uk/3d-short-number-plate#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Buy custom number plates for your registration",
+          "item": "https://buycustomplates.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Custom 3D number plates",
+          "item": "https://buycustomplates.uk/3d-number-plate"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Custom 3D short number plates",
+          "item": "https://buycustomplates.uk/3d-short-number-plate"
+        }
+      ]
+    }
+  ]
+}

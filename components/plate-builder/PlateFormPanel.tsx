@@ -115,7 +115,7 @@ export function RegistrationCard({
       />
       <p className="bld-note">
         {plateAmount === 'both'
-          ? `Front: max ${Number(frontSize)} chars • Rear: max ${rearLimit(rearSize)} chars`
+          ? `Front: max ${rearLimit(frontSize)} chars • Rear: max ${rearLimit(rearSize)} chars`
           : `Maximum ${maxChars} characters (including spaces) allowed`}
       </p>
 

@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://buycustomplates.uk/5d-motorcycle-number-plate#webpage",
+      "url": "https://buycustomplates.uk/5d-motorcycle-number-plate",
+      "name": "Custom 5D motorcycle number plates from \u00a355.00",
+      "isPartOf": {
+        "@id": "https://buycustomplates.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://buycustomplates.uk/5d-motorcycle-number-plate#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://buycustomplates.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://buycustomplates.uk/5d-motorcycle-number-plate#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Buy custom number plates for your registration",
+          "item": "https://buycustomplates.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Custom 5D number plates (4D gel)",
+          "item": "https://buycustomplates.uk/5d-number-plate"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Custom 5D motorcycle number plates",
+          "item": "https://buycustomplates.uk/5d-motorcycle-number-plate"
+        }
+      ]
+    }
+  ]
+}

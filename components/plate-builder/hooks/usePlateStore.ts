@@ -1,6 +1,6 @@
 import { create } from 'zustand';
-import { getMaxCharacters } from '../lib/getMaxCharacters';
-import { isHexSize } from '../lib/sizeLabels';
+import { clampRegistration } from '../lib/getMaxCharacters';
+import { isHexSize, isOversizedSize } from '../lib/sizeLabels';
 import { parseUkRegistration } from '../lib/ukPlateFormat';
 import {
   AccessoryKey,
@@ -53,7 +53,7 @@ export const INITIAL_STATE: PlateState = {
 };
 
 // Sizes that only exist for a rear plate.
-const REAR_ONLY = (size: SizeValue) => size === 'oversized' || size === 'motorcycle_rear';
+const REAR_ONLY = (size: SizeValue) => isOversizedSize(size) || size === 'motorcycle_rear';
 
 /** True when a plate that is actually part of the order is a hex plate. */
 export function anyHexPlate(s: Pick<PlateState, 'plateAmount' | 'frontSize' | 'rearSize'>): boolean {
@@ -67,8 +67,8 @@ function normalize(s: PlateState): PlateState {
   if (REAR_ONLY(n.frontSize)) n.frontSize = '8'; // oversized / motorcycle exist for the rear only
   if (n.plateAmount === 'front' && REAR_ONLY(n.rearSize)) n.rearSize = '8';
   if (anyHexPlate(n)) n.badge = 'none'; // no badge on hex plates (either plate being hex hides it)
-  const limit = getMaxCharacters(n.plateAmount, n.frontSize, n.rearSize);
-  n.regNumber = n.regNumber.slice(0, limit);
+  // never cut the placeholder
+  if (n.regNumber !== INITIAL_STATE.regNumber) n.regNumber = clampRegistration(n.regNumber, n.plateAmount, n.frontSize, n.rearSize);
   return n;
 }
 
@@ -77,8 +77,7 @@ export const usePlateStore = create<PlateStore>((set) => ({
 
   setRegNumber: (val: string) => {
     set((state) => {
-      const limit = getMaxCharacters(state.plateAmount, state.frontSize, state.rearSize);
-      return { regNumber: val.toUpperCase().slice(0, limit) };
+      return { regNumber: clampRegistration(val.toUpperCase(), state.plateAmount, state.frontSize, state.rearSize) };
     });
   },
 

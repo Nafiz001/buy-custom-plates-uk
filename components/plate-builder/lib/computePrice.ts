@@ -1,5 +1,5 @@
 import { platePrices } from './platePrices';
-import { isHexSize, isJapaneseImportSize, isMotorcycleRearSize } from './sizeLabels';
+import { isHexSize, isJapaneseImportSize, isMotorcycleRearSize, isOversizedSize } from './sizeLabels';
 import { ACCESSORY_OPTIONS, AccessoryKey, BadgeType, PlateAmount, PlateStyle, SizeValue } from './types';
 
 export interface PriceArgs {
@@ -38,7 +38,7 @@ export function computePrice(args: PriceArgs): PriceResult {
 
   const isShortPlateSize = (size: string) =>
     size !== '8' &&
-    size !== 'oversized' &&
+    !isOversizedSize(size) &&
     !isHexSize(size) &&
     !isJapaneseImportSize(size) &&
     !isMotorcycleRearSize(size);
@@ -104,8 +104,11 @@ export function computePrice(args: PriceArgs): PriceResult {
     // 3. Standard path
     basePrice = priceEntry.bothBasePrice;
 
-    // Hex add-on: £7.50 per hex plate (both = £15, single = £7.50)
-    if (!isBevel) {
+    // Hex add-on: £7.50 per hex plate (both = £15, single = £7.50).
+    // The oversized hex bundle (hex rear with a standard front) is listed at the full £15.
+    if (amount === 'both' && isOversizedSize(rearSize) && isRearHex) {
+      priceAddition += activeAddOns.shortPlateBoth + 5;
+    } else if (!isBevel) {
       if (amount === 'both') {
         if (isFrontHex && isRearHex) {
           priceAddition += activeAddOns.hexBoth; // 15
@@ -139,10 +142,10 @@ export function computePrice(args: PriceArgs): PriceResult {
       priceAddition += activeAddOns.shortPlateSingle; // 5
     }
 
-    if (amount === 'both' && rearSize === 'oversized') {
+    if (amount === 'both' && isOversizedSize(rearSize)) {
       priceAddition += activeAddOns.oversizedRear;
     }
-    if (isSingle && rearSize === 'oversized') {
+    if (isSingle && isOversizedSize(rearSize)) {
       priceAddition += activeAddOns.oversizedRear;
     }
 
@@ -151,8 +154,11 @@ export function computePrice(args: PriceArgs): PriceResult {
       ((amount === 'both' || amount === 'front') && isJapaneseImportSize(frontSize) ? 1 : 0) +
       ((amount === 'both' || amount === 'rear') && isJapaneseImportSize(rearSize) ? 1 : 0);
 
+    // A matching Japanese import pair has its own list price.
     priceAddition +=
-      japaneseImportPlateCount * (activeAddOns.japaneseImportSingle ?? activeAddOns.oversizedRear);
+      japaneseImportPlateCount === 2 && priceEntry.japaneseImportBothBasePrice
+        ? Number((priceEntry.japaneseImportBothBasePrice - priceEntry.bothBasePrice).toFixed(2))
+        : japaneseImportPlateCount * (activeAddOns.japaneseImportSingle ?? activeAddOns.oversizedRear);
 
     if (badge !== 'none') {
       priceAddition += isSingle ? activeAddOns.badgeSingle : activeAddOns.badgeBoth;
@@ -162,7 +168,7 @@ export function computePrice(args: PriceArgs): PriceResult {
       priceAddition += 4.45;
     }
 
-    const singleBase = Number((Math.ceil(basePrice / 2) - 0.55).toFixed(2));
+    const singleBase = priceEntry.singleBasePrice ?? Number((Math.ceil(basePrice / 2) - 0.55).toFixed(2));
 
     if (isSingle) {
       totalPrice = Number((singleBase + priceAddition).toFixed(2));

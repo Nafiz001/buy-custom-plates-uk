@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://buycustomplates.uk/required-documents#webpage",
+      "url": "https://buycustomplates.uk/required-documents",
+      "name": "Documents You Need to Order Number Plates | Buy Custom Plates",
+      "isPartOf": {
+        "@id": "https://buycustomplates.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://buycustomplates.uk/required-documents#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://buycustomplates.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://buycustomplates.uk/required-documents#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Buy custom number plates for your registration",
+          "item": "https://buycustomplates.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documents you need to order number plates",
+          "item": "https://buycustomplates.uk/required-documents"
+        }
+      ]
+    }
+  ]
+}

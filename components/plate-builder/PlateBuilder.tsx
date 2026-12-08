@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { usePlateStore } from './hooks/usePlateStore';
 import { buildCartProduct } from './lib/cartPayload';
 import { computePrice } from './lib/computePrice';
-import { isPlateStyle, PlateAmount, PlateStyle } from './lib/types';
+import { isPlateStyle, PlateAmount, PlateStyle, SizeValue } from './lib/types';
 import { parseUkRegistration } from './lib/ukPlateFormat';
 import { CustomisationsCard, PlateStyleCard, RegistrationCard } from './PlateFormPanel';
 import { PlatePreviewLoader } from './PlatePreviewLoader';
@@ -35,9 +35,24 @@ export interface PlateBuilderProps {
   initialReg?: string;
   initialStyle?: string;
   initialSide?: string;
+  /** Page shape ("short", "hex", "oversized", ...) and character count, to preset the plate size. */
+  initialFormat?: string;
+  initialCharacters?: string;
 }
 
-export default function PlateBuilder({ initialReg, initialStyle, initialSide }: PlateBuilderProps = {}) {
+function sizesFor(format?: string, characters?: string): { frontSize?: SizeValue; rearSize?: SizeValue; plateAmount?: PlateAmount } {
+  const both = (size: SizeValue) => ({ frontSize: size, rearSize: size });
+  if (format === 'short') return both((characters || '7') as SizeValue);
+  if (format === 'short-hex') return both(`hex_v1_${characters || '7'}` as SizeValue);
+  if (format === 'hex') return both('hex_v1');
+  if (format === 'oversized-hex') return { rearSize: 'oversized_hex_v1' };
+  if (format === 'japanese-import') return both('japanese_import');
+  if (format === 'oversized') return { rearSize: 'oversized' };
+  if (format === 'motorcycle') return { rearSize: 'motorcycle_rear', plateAmount: 'rear' };
+  return {};
+}
+
+export default function PlateBuilder({ initialReg, initialStyle, initialSide, initialFormat, initialCharacters }: PlateBuilderProps = {}) {
   const [isAdding, setIsAdding] = useState(false);
   const [regWarning, setRegWarning] = useState<string | null>(null);
   const [legalityWarning, setLegalityWarning] = useState<string | null>(null);
@@ -50,9 +65,10 @@ export default function PlateBuilder({ initialReg, initialStyle, initialSide }: 
       plateStyle: mapStyleTo3D(initialStyle),
       plateAmount: mapSideTo3D(initialSide),
       badge: 'none',
+      ...sizesFor(initialFormat, initialCharacters),
       ...(reg ? { regNumber: reg } : {}),
     });
-  }, [initialReg, initialStyle, initialSide]);
+  }, [initialReg, initialStyle, initialSide, initialFormat, initialCharacters]);
 
   const handleAdd = async () => {
     const state = usePlateStore.getState();

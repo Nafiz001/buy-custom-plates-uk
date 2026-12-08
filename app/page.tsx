@@ -4,6 +4,7 @@ import ShapesSection from "@/components/ShapesSection";
 import SidesSection from "@/components/SidesSection";
 import { PrivateRegSection, MakerSection, BeforeSection, ReviewsRelated, SiteFooter } from "@/components/LowerSections";
 import Navbar from "@/components/Navbar";
+import { pageSchema } from "@/lib/pages";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
         <div id="plate-builder" />
       </main>
       <SiteFooter />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema("home")).replace(/</g, "\\u003c") }} />
     </>
   );
 }

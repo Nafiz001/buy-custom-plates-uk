@@ -40,6 +40,10 @@ export function PrivateRegSection() {
             </a>
           </div>
         </div>
+        <div className="priv-phone" aria-hidden="true">
+          <Image src="/docs-mobile.webp" alt="" width={895} height={810} sizes="100vw" />
+          <Image className="priv-phone-plate" src="/plate-white.webp" alt="" width={1800} height={443} sizes="70vw" />
+        </div>
         <div className="scene-art priv-art">
           <Image src="/docs-art.webp" alt="" fill sizes="100vw" />
           <Image className="docs-plate" src="/plate-white.webp" alt="" width={900} height={222} sizes="30vw" />

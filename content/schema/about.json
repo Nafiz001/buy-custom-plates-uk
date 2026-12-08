@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://buycustomplates.uk/about#webpage",
+      "url": "https://buycustomplates.uk/about",
+      "name": "About Buy Custom Plates | Number Plate Maker in Ilford",
+      "isPartOf": {
+        "@id": "https://buycustomplates.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://buycustomplates.uk/about#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://buycustomplates.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://buycustomplates.uk/about#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Buy custom number plates for your registration",
+          "item": "https://buycustomplates.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About Buy Custom Plates",
+          "item": "https://buycustomplates.uk/about"
+        }
+      ]
+    }
+  ]
+}

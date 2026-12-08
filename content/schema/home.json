@@ -1,0 +1,66 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://buycustomplates.uk/#webpage",
+      "url": "https://buycustomplates.uk/",
+      "name": "Custom Plates UK | Buy Custom Number Plates From \u00a312.45",
+      "isPartOf": {
+        "@id": "https://buycustomplates.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://buycustomplates.uk/#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://buycustomplates.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://buycustomplates.uk/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Buy custom number plates for your registration",
+          "item": "https://buycustomplates.uk/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://buycustomplates.uk/#website",
+      "url": "https://buycustomplates.uk/",
+      "name": "Buy Custom Plates",
+      "publisher": {
+        "@id": "https://buycustomplates.uk/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://buycustomplates.uk/#organization",
+      "name": "Buy Custom Plates",
+      "legalName": "Private Number Plate Maker Ltd",
+      "url": "https://buycustomplates.uk/",
+      "telephone": "020 3576 6603",
+      "email": "Info@BuyCustomPlates.uk",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "242 Eastern Avenue",
+        "addressLocality": "Ilford",
+        "postalCode": "IG4 5AB",
+        "addressCountry": "GB"
+      },
+      "description": "Registered number plate supplier. Collection is by appointment through the rear entrance on Castle View Gardens at the same Ilford premises.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service and collection appointments",
+        "telephone": "+44 20 3576 6603"
+      },
+      "sameAs": [
+        "https://www.facebook.com/share/1BkdeUdT3c/?mibextid=wwXIfr"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://buycustomplates.uk/locations/london/motorcycle-number-plates#webpage",
+      "url": "https://buycustomplates.uk/locations/london/motorcycle-number-plates",
+      "name": "Custom motorcycle number plates in London from \u00a320.00",
+      "isPartOf": {
+        "@id": "https://buycustomplates.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://buycustomplates.uk/locations/london/motorcycle-number-plates#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://buycustomplates.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://buycustomplates.uk/locations/london/motorcycle-number-plates#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Buy custom number plates for your registration",
+          "item": "https://buycustomplates.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Custom number plates in London",
+          "item": "https://buycustomplates.uk/locations/london"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Custom motorcycle number plates in London",
+          "item": "https://buycustomplates.uk/locations/london/motorcycle-number-plates"
+        }
+      ]
+    }
+  ]
+}

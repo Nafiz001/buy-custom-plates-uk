@@ -1,0 +1,67 @@
+---
+path: "/3d-short-number-plate/4-character"
+canonical: "https://buycustomplates.uk/3d-short-number-plate/4-character"
+meta_title: "Custom 3D short number plates for 4 characters from £22.45"
+meta_description: "Custom 3D short number plates from £22.45 for one front or rear, or £45.00 for the pair. Check the 287 × 111 mm blank for 4 characters."
+primary_keyword: "4 character 3d short number plates"
+parent: "/3d-short-number-plate"
+builder_finish: "3d"
+builder_format: "short"
+builder_characters: 4
+source_file: "children/children/04-counts/044-3d-short-number-plate--4-character.md"
+---
+
+# Custom 3D short number plates for 4-character registrations
+
+Custom 3D short number plates let you preview **AB 23** on a four-character backing before deciding how much of the original plinth to leave visible. £22.45 buys one front or rear. A pair costs £45.00.
+
+[Preview my 4-character plate](#plate-builder)
+
+## Will four characters leave room at the ends?
+
+**Backing:** 287 × 111 mm rectangular backing. For **AB 23**, the 4 full-width characters account for 200 mm. Allowing 2 internal gaps of 11 mm and a 33 mm group break gives **255 mm** across the lettering. With 11 mm at each end, the example needs **277 mm** of clear width.
+
+The rectangular blank is 287 mm wide, leaving 10 mm beyond that example allowance in total. The backing must also have room for the required marks. This worked layout uses full-width letters and digits; your assigned registration may measure differently.
+
+## Fitting 4-character 3D gel short plates
+
+A centred 287 mm backing moves each outer end 116.5 mm inwards compared with a 520 mm plate. Check the two fixing holes individually. They can sit well outside the ends of a four-character backing even if the registration fits easily.
+
+## 3D finish and price
+
+The 3D gel face is domed above the backing. The characters are one shade of black, including their sides. The example registration is for sizing. Enter your own registration and retain the grouping shown on your documents.
+
+| White front | Yellow rear | Front + rear |
+|---:|---:|---:|
+| £22.45 | £22.45 | £45.00 |
+
+Select white for one front or yellow for one rear. Choose the pair to order both positions on this registration.
+
+## Should I choose a four-character backing for any four-character number?
+
+Use the assigned registration in the preview and check its actual character widths and grouping. Four characters describe the count; the required clear space determines the fit.
+
+[Compare other lengths of 3D short plates](/3d-short-number-plate)
+
+## Ordering, documents and delivery
+
+We must verify your name, address and entitlement to the registration before supplying road-use plates. GOV.UK requires original documents and lists specific accepted electronic entitlement documents. If you submit photographs through our document portal, further verification may still be required. [Accepted documents](https://www.gov.uk/displaying-number-plates/getting-number-plates-made-up)
+
+First Class delivery is £3 for goods orders below £15 and free from £15 in Great Britain. Tracked 24 adds £2. If the order is complete and document checks are finished before 2pm on a working weekday, we aim to dispatch that day. Delivery times are estimates. For Ilford collection, call 020 3576 6603 to arrange an appointment and confirm readiness before travelling.
+
+Manufacturing-defect cover runs from delivery or collection: six months for printed, 3D gel and 4D acrylic, or twelve months for 5D, bevel and Ghost. Your statutory rights also apply.
+
+
+## Appointment-only collection in Ilford
+
+Arrange collection from our Ilford operational base by calling **020 3576 6603** or [contacting us](/contact). The registered address is **242 Eastern Avenue, Ilford, IG4 5AB**. For your appointment, use the **rear collection entrance on Castle View Gardens**. It is the rear access to the same premises.
+
+Please wait for confirmation that your plates are ready and your appointment is arranged before travelling. Use the Castle View Gardens entrance for collection and follow the access instructions sent with your confirmation. Have the documents requested for your order ready. [Documents and verification](/required-documents) · [Delivery and collection](/delivery)
+
+## Related pages
+
+[Custom 3D short number plates](/3d-short-number-plate)
+
+[Documents](/required-documents) · [Delivery](/delivery) · [Warranty](/warranty) · [Returns](/returns) · [Contact](/contact)
+
+[About](/about) · [Contact](/contact) · [Documents](/required-documents) · [Delivery](/delivery) · [Returns](/returns) · [Warranty](/warranty) · [Terms](/terms) · [Privacy](/privacy) · [Cookies](/cookies) · [FAQs](/faq) · [Complaints](/complaints) · [Fitting guide](/how-to-measure-and-fit-number-plates) · [Prices](/prices-and-ordering)

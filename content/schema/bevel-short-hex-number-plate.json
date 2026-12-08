@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://buycustomplates.uk/bevel-short-hex-number-plate#webpage",
+      "url": "https://buycustomplates.uk/bevel-short-hex-number-plate",
+      "name": "Custom bevel short hex number plates from \u00a337.45",
+      "isPartOf": {
+        "@id": "https://buycustomplates.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://buycustomplates.uk/bevel-short-hex-number-plate#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://buycustomplates.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://buycustomplates.uk/bevel-short-hex-number-plate#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Buy custom number plates for your registration",
+          "item": "https://buycustomplates.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Custom bevel number plates",
+          "item": "https://buycustomplates.uk/bevel-number-plate"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Custom bevel short hex number plates",
+          "item": "https://buycustomplates.uk/bevel-short-hex-number-plate"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { isHexV2Size } from './sizeLabels';
 import { BadgeType, Side, SizeValue } from './types';
 
 export const U = 0.01; // 1 scene unit = 100 mm
@@ -12,9 +13,21 @@ export const PLATE_MM: Record<SizeValue, { w: number; h: number }> = {
   '8': { w: 520, h: 111 },
   hex_v1: { w: 520, h: 111 },
   hex_v2: { w: 520, h: 111 },
+  hex_v1_3: { w: 226, h: 111 },
+  hex_v1_4: { w: 287, h: 111 },
+  hex_v1_5: { w: 348, h: 111 },
+  hex_v1_6: { w: 409, h: 111 },
+  hex_v1_7: { w: 470, h: 111 },
+  hex_v2_3: { w: 226, h: 111 },
+  hex_v2_4: { w: 287, h: 111 },
+  hex_v2_5: { w: 348, h: 111 },
+  hex_v2_6: { w: 409, h: 111 },
+  hex_v2_7: { w: 470, h: 111 },
   oversized: { w: 533, h: 152 },
-  japanese_import: { w: 300, h: 150 },
-  motorcycle_rear: { w: 205, h: 160 },
+  oversized_hex_v1: { w: 533, h: 152 },
+  oversized_hex_v2: { w: 533, h: 152 },
+  japanese_import: { w: 330, h: 152 },
+  motorcycle_rear: { w: 235, h: 178 },
 };
 
 // Plate colours painted into the 3D face texture. The 3D material is self-lit white, so what is
@@ -97,7 +110,7 @@ export function nonEvBadgeRect(plateH: number, border: boolean, corner = false, 
 // starts just right of the badge strip instead of the usual inset.
 // Hex V2's outline is drawn higher and further out towards the slanted edges than the other plates.
 export const borderInsets = (size?: string) =>
-  size === 'hex_v2' ? { x: 6.5, y: 6 } : { x: BORDER.insetXmm, y: BORDER.insetYmm };
+  isHexV2Size(size ?? '') ? { x: 6.5, y: 6 } : { x: BORDER.insetXmm, y: BORDER.insetYmm };
 
 export function borderBox(badge: BadgeType, corner = false, size?: string) {
   const ins = borderInsets(size);
@@ -202,7 +215,7 @@ export const HEX = {
 // it, and the long and short tapers swap (see hexInsets).
 export const HEX_V2_POINT_FROM_TOP = 1 - HEX.pointFromTop;
 export const hexPointFromTop = (size: string) =>
-  size === 'hex_v2' ? HEX_V2_POINT_FROM_TOP : HEX.pointFromTop;
+  isHexV2Size(size) ? HEX_V2_POINT_FROM_TOP : HEX.pointFromTop;
 
 // Distance (mm) from the plate's right edge to where the "BS AU 145e" mark ends. On hex plates the
 // bottom corners are slanted away, so the mark has to move in by the slant at its height.

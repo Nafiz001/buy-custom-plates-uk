@@ -1,6 +1,6 @@
 import { anyHexPlate } from '../hooks/usePlateStore';
 import { PriceResult } from './computePrice';
-import { formatSingleSizeValue, formatSizeLabel } from './sizeLabels';
+import { formatSingleSizeValue, formatSizeLabel, isOversizedSize } from './sizeLabels';
 import { PlateState } from './types';
 import { parseUkRegistration } from './ukPlateFormat';
 
@@ -61,7 +61,7 @@ export function buildCartProduct(state: PlateState, pricing: PriceResult) {
       rear_plate_size: formatSizeLabel(state.rearSize),
       rear_plate_extra_fee:
         (state.plateAmount === 'both' || state.plateAmount === 'rear') &&
-        state.rearSize === 'oversized'
+        isOversizedSize(state.rearSize)
           ? 5
           : 0,
       sides: state.plateAmount,

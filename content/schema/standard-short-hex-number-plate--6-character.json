@@ -1,0 +1,50 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://buycustomplates.uk/standard-short-hex-number-plate/6-character#webpage",
+      "url": "https://buycustomplates.uk/standard-short-hex-number-plate/6-character",
+      "name": "Custom printed short hex number plates for 6 characters from \u00a319.95",
+      "isPartOf": {
+        "@id": "https://buycustomplates.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://buycustomplates.uk/standard-short-hex-number-plate/6-character#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://buycustomplates.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://buycustomplates.uk/standard-short-hex-number-plate/6-character#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Buy custom number plates for your registration",
+          "item": "https://buycustomplates.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Custom printed (2D) number plates",
+          "item": "https://buycustomplates.uk/standard-number-plate"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Custom printed short hex number plates",
+          "item": "https://buycustomplates.uk/standard-short-hex-number-plate"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Custom printed short hex number plates for 6-character registrations",
+          "item": "https://buycustomplates.uk/standard-short-hex-number-plate/6-character"
+        }
+      ]
+    }
+  ]
+}

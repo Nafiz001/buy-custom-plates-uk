@@ -23,8 +23,10 @@ export const MOTORCYCLE_REAR_SIZE = 'motorcycle_rear';
 
 export type NumericSize = '3' | '4' | '5' | '6' | '7' | '8';
 export type HexSize = 'hex_v1' | 'hex_v2';
+export type ShortHexSize = `${HexSize}_${'3' | '4' | '5' | '6' | '7'}`;
+export type OversizedHexSize = `oversized_${HexSize}`;
 export type SpecialSize = 'oversized' | typeof JAPANESE_IMPORT_SIZE | typeof MOTORCYCLE_REAR_SIZE;
-export type SizeValue = NumericSize | HexSize | SpecialSize;
+export type SizeValue = NumericSize | HexSize | ShortHexSize | OversizedHexSize | SpecialSize;
 export type Side = 'front' | 'rear';
 
 export interface BorderConfig {

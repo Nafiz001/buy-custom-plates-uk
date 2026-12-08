@@ -44,6 +44,14 @@ export default function ShapesSection() {
           <p className="shapes-sub">From standard to custom, we&rsquo;ve got the perfect fit for every car.</p>
         </div>
 
+        {/* phones: their own picture, with our plate and measurements laid over the empty recess */}
+        <div className="shapes-phone">
+          <Image className="shapes-phone-bg" src="/shapes-mobile.webp" alt="" width={895} height={540} sizes="100vw" />
+          <b className="shapes-phone-w">520 mm (width)</b>
+          <Image className="shapes-phone-plate" src="/bcp-4df-standard.webp" alt="Standard 520 x 111 mm number plate in a bumper recess" width={1100} height={235} sizes="60vw" />
+          <b className="shapes-phone-h">111 mm (height)</b>
+        </div>
+
         <ul className="shape-cards">
           {SHAPES.map((s) => (
             <li key={s.img} className={`shape-card ${s.on ? "shape-card-on" : ""}`}>

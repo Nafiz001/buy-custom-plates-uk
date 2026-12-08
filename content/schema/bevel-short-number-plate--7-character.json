@@ -1,0 +1,50 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://buycustomplates.uk/bevel-short-number-plate/7-character#webpage",
+      "url": "https://buycustomplates.uk/bevel-short-number-plate/7-character",
+      "name": "Custom bevel short number plates for 7 characters from \u00a334.95",
+      "isPartOf": {
+        "@id": "https://buycustomplates.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://buycustomplates.uk/bevel-short-number-plate/7-character#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://buycustomplates.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://buycustomplates.uk/bevel-short-number-plate/7-character#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Buy custom number plates for your registration",
+          "item": "https://buycustomplates.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Custom bevel number plates",
+          "item": "https://buycustomplates.uk/bevel-number-plate"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Custom bevel short number plates",
+          "item": "https://buycustomplates.uk/bevel-short-number-plate"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Custom bevel short number plates for 7-character registrations",
+          "item": "https://buycustomplates.uk/bevel-short-number-plate/7-character"
+        }
+      ]
+    }
+  ]
+}

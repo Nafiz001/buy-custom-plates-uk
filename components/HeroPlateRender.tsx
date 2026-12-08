@@ -21,8 +21,23 @@ const STYLE: Record<FinishId, PlateStyle> = {
 };
 const WIDTH = 2000; /* sharp enough for the zoomed close-up */
 const FOV = 30;
-/* the font, face texture and reflections arrive asynchronously: take the picture again as they settle */
-const SHOTS = [250, 800, 2000, 4000];
+/* the font, face texture and reflections arrive asynchronously: take the picture again as they settle,
+   and keep trying on slow loads. A picture without lettering is never used. */
+const SHOTS = [250, 800, 2000, 4000, 6000, 9000, 13000, 18000, 25000];
+
+/* true when the picture has black characters on it (a blank face is only white or yellow) */
+function hasLettering(source: HTMLCanvasElement) {
+  const probe = document.createElement("canvas");
+  probe.width = 120;
+  probe.height = 26;
+  const ctx = probe.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return true;
+  ctx.drawImage(source, 0, 0, probe.width, probe.height);
+  const px = ctx.getImageData(0, 0, probe.width, probe.height).data;
+  let dark = 0;
+  for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 200 && px[i] < 110 && px[i + 1] < 110) dark++;
+  return dark > probe.width * probe.height * 0.04;
+}
 
 function Snapshot({ id, amount, onImage }: { id: string; amount: "front" | "rear"; onImage: (id: string, url: string) => void }) {
   const { gl, scene, invalidate } = useThree();
@@ -45,7 +60,7 @@ function Snapshot({ id, amount, onImage }: { id: string; amount: "front" | "rear
         gl.setPixelRatio(1);
         gl.setSize(WIDTH, height, false);
         gl.render(scene, camera);
-        onImage(id, gl.domElement.toDataURL("image/png")); /* PNG keeps transparency in every browser */
+        if (hasLettering(gl.domElement)) onImage(id, gl.domElement.toDataURL("image/png")); /* PNG keeps transparency in every browser */
         hidden.forEach((o) => (o.visible = true));
         invalidate();
       }, ms),

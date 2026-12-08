@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://buycustomplates.uk/standard-oversized-number-plate#webpage",
+      "url": "https://buycustomplates.uk/standard-oversized-number-plate",
+      "name": "Custom printed oversized rear number plates from \u00a317.45",
+      "isPartOf": {
+        "@id": "https://buycustomplates.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://buycustomplates.uk/standard-oversized-number-plate#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://buycustomplates.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://buycustomplates.uk/standard-oversized-number-plate#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Buy custom number plates for your registration",
+          "item": "https://buycustomplates.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Custom printed (2D) number plates",
+          "item": "https://buycustomplates.uk/standard-number-plate"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Custom printed oversized rear number plates",
+          "item": "https://buycustomplates.uk/standard-oversized-number-plate"
+        }
+      ]
+    }
+  ]
+}
